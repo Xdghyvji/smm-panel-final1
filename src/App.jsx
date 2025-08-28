@@ -41,10 +41,16 @@ import {
 } from 'firebase/firestore';
 
 // --- Firebase Configuration ---
-const firebaseConfig = typeof __firebase_config !== 'undefined' 
-    ? JSON.parse(__firebase_config) 
-    : { apiKey: "AIzaSyBgjU9fzFsfx6-gv4p0WWH77_U5BPk69A0", authDomain: "smmp-4b3cc.firebaseapp.com", projectId: "smmp-4b3cc", storageBucket: "smmp-4b3cc.firebasestorage.app", messagingSenderId: "43467456148", appId: "1:43467456148:web:368b011abf362791edfe81", measurementId: "G-Y6HBHEL742" };
-
+// This configuration is a placeholder. In a real environment, it would be securely managed.
+const firebaseConfig = {
+    apiKey: "AIzaSyBgjU9fzFsfx6-gv4p0WWH77_U5BPk69A0",
+    authDomain: "smmp-4b3cc.firebaseapp.com",
+    projectId: "smmp-4b3cc",
+    storageBucket: "smmp-4b3cc.firebasestorage.app",
+    messagingSenderId: "43467456148",
+    appId: "1:43467456148:web:368b011abf362791edfe81",
+    measurementId: "G-Y6HBHEL742"
+};
 // --- Currency & Rate Constants ---
 const BASE_CURRENCY = 'PKR';
 const MIN_WITHDRAWAL = 100;
@@ -377,6 +383,7 @@ function App() {
 
         try {
             const token = await user.getIdToken();
+            // In a real app, this would be your backend endpoint
             const response = await fetch('/api/place-order', {
                 method: 'POST',
                 headers: {
@@ -557,7 +564,7 @@ function LandingPage({ setView, template }) {
                               <button onClick={() => setView('auth')} className="bg-blue-700 text-white font-bold py-3 px-6 rounded-md hover:bg-blue-800 transition">
                                   Login or Sign Up
                               </button>
-                        </div>
+                         </div>
                     </div>
                 </div>
             );
@@ -828,7 +835,7 @@ function Header({ user, onMenuClick, formatCurrency, navigateTo, currency, setCu
 }
 
 function FloatingWhatsAppButton() {
-    const phoneNumber = "923701722964";
+    const phoneNumber = "923701722964"; // Replace with your number
     const message = "Hello, I need help with my SMM panel account.";
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
@@ -860,6 +867,7 @@ function AutomatedPaymentGateway({ user, showAlert }) {
         try {
             const token = await user.getIdToken();
             
+            // This should be the URL of your Netlify/Vercel serverless function
             const functionUrl = '/api/initiate-payment';
             
             const response = await fetch(functionUrl, {
@@ -1077,6 +1085,7 @@ function PaymentModal({ method, onClose, onSubmit }) {
         if (receiptFile) {
             const formData = new FormData();
             formData.append('file', receiptFile);
+            // Replace with your Cloudinary upload preset and cloud name
             formData.append('upload_preset', "YOUR_CLOUDINARY_UPLOAD_PRESET"); 
 
             try {
@@ -1177,11 +1186,11 @@ function Dashboard({ stats, formatCurrency, placeNewOrder, userData, navigateTo,
                 </div>
             </div>
 
-            <QuickOrderBox
-                userBalance={userData.balance}
-                onSubmit={placeNewOrder}
-                formatCurrency={formatCurrency}
-                navigateTo={navigateTo}
+            <QuickOrderBox 
+                userBalance={userData.balance} 
+                onSubmit={placeNewOrder} 
+                formatCurrency={formatCurrency} 
+                navigateTo={navigateTo} 
                 showAlert={showAlert}
                 currency={currency}
                 exchangeRates={exchangeRates}
@@ -1443,8 +1452,8 @@ function ServicesList({ onOrderSelect, formatCurrency }) {
             let services = cat.services;
 
             if (searchTerm) {
-                services = services.filter(s =>
-                    (s.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+                services = services.filter(s => 
+                    (s.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
                     (s.id_api || '').toString().includes(searchTerm)
                 );
             }
